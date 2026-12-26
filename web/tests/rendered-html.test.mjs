@@ -148,9 +148,11 @@ test("V3-A scheduled-congestion section renders with window toggles, non-causal 
   assert.match(html, /CONDITIONAL GO/);
   assert.match(html, /OMA/);
   assert.doesNotMatch(html, /SourceRow/);
-  // Episode explorer renumbered to 07, method section renumbered to 08.
+  // Check the unnumbered method heading within its section.
   assert.match(html, /07 \/ 连续延误案例/);
-  assert.match(html, /08 \/ 方法与边界/);
+  const method = html.match(/<section [^>]*id="method"[^>]*>(.*?)<\/section>/s);
+  assert.ok(method);
+  assert.match(method[1], /<span class="section-number">方法与边界<\/span>/);
   // Radio count now includes the three congestion-window radios.
   assert.equal((html.match(/role="radio"/g) ?? []).length, 13);
 });
